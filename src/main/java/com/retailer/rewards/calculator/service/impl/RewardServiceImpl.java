@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,9 +44,8 @@ public class RewardServiceImpl implements RewardService {
 
     @Override
     public List<RewardPointReportDTO> getRewardPointsByTransactionDateRange(LocalDate start, LocalDate end) {
-        List<Customer> customers = customerRepository.findAll();
         List<Transaction> transactions = transactionRepository.findByTransactionDateBetween(start, end);
-        return prepareRewardReportDTOList(customers);
+        return prepareRewardReportDTOListForTransactions(transactions);
     }
 
     @Override
@@ -95,5 +95,23 @@ public class RewardServiceImpl implements RewardService {
                 .monthlyPoints(monthlyPointsMap)
                 .totalPoints(totalPoints)
                 .build();
+    }
+
+    private List<RewardPointReportDTO> prepareRewardReportDTOListForTransactions(List<Transaction> transactions) {
+
+        Map<Customer, List<Transaction>> transactionMap =
+                transactions.stream()
+                        .collect(Collectors.groupingBy(Transaction::getCustomer));
+
+        List<RewardPointReportDTO> reports = new ArrayList<>();
+
+        for (Map.Entry<Customer, List<Transaction>> entry : transactionMap.entrySet()) {
+
+            reports.add(prepareRewardReportDTO(
+                    entry.getKey(),
+                    entry.getValue()));
+        }
+
+        return reports;
     }
 }
