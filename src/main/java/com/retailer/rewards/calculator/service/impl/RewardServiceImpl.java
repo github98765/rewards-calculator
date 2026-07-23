@@ -36,8 +36,9 @@ public class RewardServiceImpl implements RewardService {
 
     @Override
     public RewardPointReportDTO getRewardPointsByCustomerId(Long customerId) {
+        Customer customer = getCustomer(customerId);
         List<Transaction> transactions = transactionRepository.findByCustomerId(customerId);
-        return prepareRewardReportDTO(getCustomer(customerId), transactions);
+        return prepareRewardReportDTO(customer, transactions);
     }
 
     @Override
