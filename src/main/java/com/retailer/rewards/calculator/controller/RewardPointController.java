@@ -44,9 +44,9 @@ public class RewardPointController {
     )
     @GetMapping
     public ResponseEntity<List<RewardPointReportDTO>> getAllCustomerRewardPointsReport(){
-        log.info("START :: getAllCustomerRewardPointsReport");
+        log.info("START :: calling getAllCustomerRewardPointsReport()");
         List<RewardPointReportDTO> response = rewardService.getAllCustomerRewardPoints();
-        log.info("END :: getAllCustomerRewardPointsReport");
+        log.info("END :: getAllCustomerRewardPointsReport()");
         return ResponseEntity.ok(response);
     }
 
@@ -73,7 +73,7 @@ public class RewardPointController {
     @GetMapping("/{customerId}")
     public ResponseEntity<RewardPointReportDTO> getRewardPointsReportByCustomerId(
             @PathVariable Long customerId) {
-        log.info("START :: getRewardPointsReportByCustomerId(), customerId={}",customerId);
+        log.info("START :: calling getRewardPointsReportByCustomerId(), customerId={}",customerId);
         RewardPointReportDTO response = rewardService.getRewardPointsByCustomerId(customerId);
         log.info("END :: getRewardPointsReportByCustomerId(), customerId={}",customerId);
         return ResponseEntity.ok(response);
@@ -103,7 +103,7 @@ public class RewardPointController {
     public ResponseEntity<List<RewardPointReportDTO>> getRewardPointsReportByDateRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
-        log.info("START :: getRewardPointsReportByDateRange(), startDate={}, endDate={}",startDate, endDate);
+        log.info("START :: calling getRewardPointsReportByDateRange(), startDate={}, endDate={}",startDate, endDate);
         List<RewardPointReportDTO> response = rewardService.getRewardPointsByTransactionDateRange(startDate, endDate);
         log.info("END :: getRewardPointsReportByDateRange(), startDate={}, endDate={}",startDate, endDate);
         return ResponseEntity.ok(response);
@@ -139,7 +139,7 @@ public class RewardPointController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate endDate
             ) {
-        log.info("START :: getRewardPointsReportByCustomerIdAndDateRange(), customerId={}, startDate={}, endDate={}",customerId,startDate,endDate);
+        log.info("START :: calling getRewardPointsReportByCustomerIdAndDateRange(), customerId={}, startDate={}, endDate={}",customerId,startDate,endDate);
         RewardPointReportDTO response = rewardService.getRewardPointsByCustomerIdAndTransactionDateRange(customerId, startDate, endDate);
         log.info("END :: getRewardPointsReportByCustomerIdAndDateRange(), customerId={}, startDate={}, endDate={}",customerId,startDate,endDate);
         return ResponseEntity.ok(response);

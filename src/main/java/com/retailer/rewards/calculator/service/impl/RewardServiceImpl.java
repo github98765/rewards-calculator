@@ -31,28 +31,40 @@ public class RewardServiceImpl implements RewardService {
 
     @Override
     public List<RewardPointReportDTO> getAllCustomerRewardPoints() {
+        log.info("START :: calling getAllCustomerRewardPoints()");
         List<Customer> customers = customerRepository.findAll();
-        return prepareRewardReportDTOList(customers);
+        List<RewardPointReportDTO> summaryReport = prepareRewardReportDTOList(customers);
+        log.info("END :: getAllCustomerRewardPoints()");
+        return summaryReport;
     }
 
     @Override
     public RewardPointReportDTO getRewardPointsByCustomerId(Long customerId) {
+        log.info("START :: calling getRewardPointsByCustomerId()");
         Customer customer = getCustomer(customerId);
         List<Transaction> transactions = transactionRepository.findByCustomerId(customerId);
-        return prepareRewardReportDTO(customer, transactions);
+        RewardPointReportDTO summaryReport = prepareRewardReportDTO(customer, transactions);
+        log.info("END :: getRewardPointsByCustomerId()");
+        return summaryReport;
     }
 
     @Override
     public List<RewardPointReportDTO> getRewardPointsByTransactionDateRange(LocalDate start, LocalDate end) {
+        log.info("START :: calling getRewardPointsByTransactionDateRange()");
         List<Transaction> transactions = transactionRepository.findByTransactionDateBetween(start, end);
-        return prepareRewardReportDTOListForTransactions(transactions);
+        List<RewardPointReportDTO> summaryReport = prepareRewardReportDTOListForTransactions(transactions);
+        log.info("END :: getRewardPointsByTransactionDateRange()");
+        return summaryReport;
     }
 
     @Override
     public RewardPointReportDTO getRewardPointsByCustomerIdAndTransactionDateRange(Long customerId, LocalDate start, LocalDate end) {
+        log.info("START :: calling getRewardPointsByCustomerIdAndTransactionDateRange()");
         Customer customer = getCustomer(customerId);
         List<Transaction> transactions = transactionRepository.findByCustomerIdAndTransactionDateBetween(customerId, start, end);
-        return prepareRewardReportDTO(customer, transactions);
+        RewardPointReportDTO summaryReport = prepareRewardReportDTO(customer, transactions);
+        log.info("END :: getRewardPointsByCustomerIdAndTransactionDateRange()");
+        return summaryReport;
     }
 
     private Customer getCustomer(Long customerId){

@@ -1,10 +1,7 @@
 package com.retailer.rewards.calculator.util;
 
-import lombok.extern.slf4j.Slf4j;
-
 import java.math.BigDecimal;
 
-@Slf4j
 public final class RewardPointsCalculatorUtil {
 
     private RewardPointsCalculatorUtil(){
