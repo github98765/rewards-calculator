@@ -81,6 +81,14 @@ GET /api/rewards/1
 ### Get Rewards by Date Range
 
 ```
+GET /api/rewards/date-range?startDate=2026-01-01&endDate=2026-07-31
+```
+
+---
+
+### Get Rewards by Customer ID and Date Range
+
+```
 GET /api/rewards/{customerId}/date-range?startDate=2026-01-01&endDate=2026-07-31
 ```
 
@@ -112,9 +120,8 @@ GET /api/rewards/{customerId}/date-range?startDate=2026-01-01&endDate=2026-07-31
 {
     "timestamp": "2026-07-23T18:10:24",
     "status": 404,
-    "error": "Not Found",
-    "message": "Customer not found",
-    "path": "/api/rewards/100"
+    "error": "Resource Not Found",
+    "message": "Customer Id 198 not found"
 }
 ```
 
@@ -125,13 +132,13 @@ GET /api/rewards/{customerId}/date-range?startDate=2026-01-01&endDate=2026-07-31
 Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/reward-points.git
+git clone https://github.com/github98765/rewards-calculator.git
 ```
 
 Navigate to the project
 
 ```bash
-cd reward-points
+cd rewards-calculator
 ```
 
 Run the application
