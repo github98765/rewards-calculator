@@ -189,11 +189,13 @@ The application uses SLF4J with Logback.
 Example log
 
 ```
-INFO  RewardController : Fetching rewards for customerId=1
+INFO  RewardsController : START :: calling getRewardPointsReportByCustomerId(), customerId=1
 
-INFO  RewardServiceImpl : Calculating reward points
+INFO  RewardsServiceImpl : START :: calling getRewardPointsByCustomerId()
 
-INFO  RewardController : Successfully fetched reward summary
+INFO  RewardsServiceImpl : END :: getRewardPointsByCustomerId()
+
+INFO  RewardsController : END :: getRewardPointsReportByCustomerId(), customerId=1
 ```
 
 ---
